@@ -85,284 +85,81 @@
     cursor:pointer;
     -webkit-tap-highlight-color:transparent;
   }
-  .card .thumb{
+  .card img{
     width:100%;
-    aspect-ratio:1/1;
-    border-radius:13px;
-    overflow:hidden;
+    height:90px;
+    object-fit:cover;
+    border-radius:12px;
     margin-bottom:8px;
-    background:#e8eff6;
   }
-  .card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .card b{display:block;font-size:13px}
-  .card span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
-  .panel{
-    background:rgba(255,255,255,.72);
-    border:1px solid var(--line);
-    border-radius:18px;
-    padding:14px;
-    margin-top:10px;
+  .card-name{
+    font-size:13px;
   }
-  .row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding:10px 0;
-    border-bottom:1px dashed var(--line);
-  }
-  .row:last-child{border-bottom:0}
-  .row .name{font-weight:700;font-size:14px}
-  .row .meta{font-size:12px;color:var(--muted);margin-top:2px}
-  .tag{
-    flex:none;
-    font-size:11px;
-    padding:4px 8px;
-    border-radius:999px;
-    color:#fff;
-  }
-  .tag.ok{background:var(--ok)}
-  .tag.wait{background:var(--wait)}
-  .tag.todo{background:var(--todo)}
-  .news p{margin:6px 0;font-size:13px;line-height:1.6}
-  .bottom{
+  .footer-nav{
     position:fixed;
-    left:0;right:0;bottom:0;
-    background:rgba(255,255,255,.9);
-    backdrop-filter:blur(12px);
+    bottom:0;
+    left:0;
+    right:0;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(10px);
     border-top:1px solid var(--line);
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    padding:8px 6px calc(8px + env(safe-area-inset-bottom));
-    z-index:20;
+    display:flex;
+    justify-content:space-around;
+    padding:10px 0 calc(10px + env(safe-area-inset-bottom));
   }
-  .bottom button{
-    border:0;background:transparent;
+  .footer-item{
+    text-align:center;
+    font-size:12px;
     color:var(--muted);
-    font-size:11px;
-    padding:4px;
-    cursor:pointer;
-  }
-  .bottom button b{display:block;font-size:18px;color:var(--blue-deep);margin-bottom:2px}
-  .mask{
-    position:fixed;inset:0;
-    background:rgba(20,35,50,.45);
-    display:none;
-    align-items:flex-end;
-    justify-content:center;
-    z-index:50;
-  }
-  .mask.show{display:flex}
-  .modal{
-    width:100%;
-    max-width:520px;
-    max-height:86vh;
-    overflow:auto;
-    background:var(--cream);
-    border-radius:24px 24px 0 0;
-    padding:18px 18px calc(24px + env(safe-area-inset-bottom));
-  }
-  .modal h3{margin:0 0 12px;font-size:18px}
-  .close{
-    float:right;
-    border:0;background:#e7edf3;
-    width:30px;height:30px;border-radius:50%;
-    font-size:16px;cursor:pointer;
-  }
-  .qr{
-    display:block;
-    width:min(62vw,240px);
-    margin:12px auto;
-    border-radius:14px;
-    background:#fff;
-    padding:8px;
-  }
-  .ph{
-    width:min(62vw,240px);
-    height:min(62vw,240px);
-    margin:12px auto;
-    border:2px dashed #b9cadd;
-    border-radius:14px;
-    display:flex;align-items:center;justify-content:center;
-    text-align:center;color:var(--muted);font-size:13px;padding:10px;
-  }
-  .tip{font-size:12px;color:var(--muted);line-height:1.6}
-  .calc{
-    display:flex;align-items:center;gap:10px;
-    margin:12px 0;
-  }
-  .calc input{
-    width:80px;padding:9px 10px;
-    border:1px solid var(--line);border-radius:12px;
-    font-size:16px;
-  }
-  .result{
-    font-size:18px;font-weight:800;color:var(--blue-deep);
-  }
-  .guide li{margin:8px 0;font-size:14px;line-height:1.6}
-  @media (max-width:380px){
-    .grid{gap:8px}
-    .card{padding:9px 5px}
-    .hero img{height:190px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="brand">DREAMY MUSIC CLUB</div>
-  <h1>JYP小学🏫 otb</h1>
-  <p class="welcome">Welcome aboard ♡</p >
+  <h1>JYP小学 otb</h1>
+  <div class="welcome">Welcome aboard ♡</div>
   <div class="slogan">OUT OF THE BLUE</div>
 
   <div class="hero">
-    < img src="images/hero.jpg" alt="oftheblue 顶部主视觉">
+    < img src="images/hero.jpg" alt="顶部主视觉">
   </div>
 
   <div class="section-title">快捷入口</div>
   <div class="grid">
-    <div class="card" onclick="openBox('pay')">
-      <div class="thumb">< img src="images/card1.jpg" alt="收款码"></div>
-      <b>收款码</b><span>付款核对</span>
+    <div class="card">
+      < img src="images/card1.jpg" alt="收款码">
+      <div class="card-name">收款码</div>
     </div>
-    <div class="card" onclick="openBox('logistics')">
-      <div class="thumb">< img src="images/card2.jpg" alt="物流中心"></div>
-      <b>物流中心</b><span>车次状态</span>
+    <div class="card">
+      < img src="images/card2.jpg" alt="物流中心">
+      <div class="card-name">物流中心</div>
     </div>
-    <div class="card" onclick="openBox('progress')">
-      <div class="thumb">< img src="images/card3.jpg" alt="拼车进度"></div>
-      <b>拼车进度</b><span>车位更新</span>
+    <div class="card">
+      < img src="images/card3.jpg" alt="拼车进度">
+      <div class="card-name">拼车进度</div>
     </div>
-    <div class="card" onclick="openBox('guide')">
-      <div class="thumb">< img src="images/card4.jpg" alt="拼车须知"></div>
-      <b>拼车须知</b><span>上车规则</span>
+    <div class="card">
+      < img src="images/card4.jpg" alt="拼车须知">
+      <div class="card-name">拼车须知</div>
     </div>
-    <div class="card" onclick="openBox('mail')">
-      <div class="thumb">< img src="images/card5.jpg" alt="补邮中心"></div>
-      <b>补邮中心</b><span>8元一份</span>
+    <div class="card">
+      < img src="images/card5.jpg" alt="补邮中心">
+      <div class="card-name">补邮中心</div>
     </div>
-    <div class="card" onclick="openBox('join')">
-      <div class="thumb">< img src="images/card6.jpg" alt="加入群聊"></div>
-      <b>加入群聊</b><span>联系车主</span>
-    </div>
-  </div>
-
-  <div class="section-title">最新动态</div>
-  <div class="panel news">
-    <!-- 最新动态：只改这里 -->
-    <p>更新时间：2026-12-09</p >
-    <p>第一条：有新进度会在这里通知。</p >
-    <p>第二条：付款后记得保留截图。</p >
-  </div>
-</div>
-
-<nav class="bottom">
-  <button onclick="location.href='index.html'"><b>⌂</b>首页</button>
-  <button onclick="openBox('pay')"><b>¥</b>收款</button>
-  <button onclick="openBox('logistics')"><b>🚚</b>物流</button>
-  <button onclick="openBox('mail')"><b>✉</b>补邮</button>
-  <button onclick="openBox('guide')"><b>!</b>须知</button>
-</nav>
-
-<div class="mask" id="mask" onclick="if(event.target===this)closeBox()">
-  <div class="modal">
-    <button class="close" onclick="closeBox()">×</button>
-
-    <div data-box="pay">
-      <h3>收款码</h3>
-      <!-- 二维码：换成我的图片 -->
-      < img class="qr" src="images/wechat-pay.png" alt="微信收款码">
-      < img class="qr" src="images/alipay-pay.png" alt="支付宝收款码">
-      <p class="tip">付款后保留截图，发给车主核对。金额以当次通知为准。</p >
-    </div>
-
-    <div data-box="logistics">
-      <h3>物流中心</h3>
-      <!-- 物流中心：只改这里，加车就复制一整段 row -->
-      <div class="row">
-        <div>
-          <div class="name">车次 A</div>
-          <div class="meta">预计：待通知</div>
-        </div>
-        <span class="tag todo">待发</span>
-      </div>
-      <div class="row">
-        <div>
-          <div class="name">车次 B</div>
-          <div class="meta">预计：待通知</div>
-        </div>
-        <span class="tag wait">进行中</span>
-      </div>
-    </div>
-
-    <div data-box="progress">
-      <h3>拼车进度</h3>
-      <!-- 拼车进度：只改这里，加车就复制一整段 row -->
-      <div class="row">
-        <div>
-          <div class="name">车位 1</div>
-          <div class="meta">成员：待填</div>
-        </div>
-        <span class="tag ok">已拼齐</span>
-      </div>
-      <div class="row">
-        <div>
-          <div class="name">车位 2</div>
-          <div class="meta">成员：待填</div>
-        </div>
-        <span class="tag wait">缺人</span>
-      </div>
-      < img class="qr" src="images/group-buy-qr.png" alt="拼团二维码">
-      <p class="tip">绿色=已拼齐，黄色=缺人，蓝色=待开。</p >
-    </div>
-
-    <div data-box="guide">
-      <h3>拼车须知</h3>
-      <ul class="guide">
-        <li>上车前确认车次、车位和金额。</li>
-        <li>需要转单请先联系车主，不要私下直接换人。</li>
-        <li>付款截图、订单信息请妥善保留。</li>
-        <li>补邮非偏远 8 元一份，偏远地区以通知为准。</li>
-      </ul>
-    </div>
-
-    <div data-box="mail">
-      <h3>补邮中心</h3>
-      <div class="calc">
-        <span>份数</span>
-        <input id="qty" type="number" min="0" value="0" oninput="calcMail()">
-        <span>=</span>
-        <span class="result">¥<b id="total">0</b></span>
-      </div>
-      <p class="tip">非偏远：8 元/份。金额=8×份数。偏远价格以通知为准。</p >
-    </div>
-
-    <div data-box="join">
-      <h3>加入群聊</h3>
-      <!-- 群聊二维码：换成我的图片 -->
-      < img class="qr" src="images/group-qr.png" alt="群聊二维码">
-      <p class="tip">扫码加入；失效就联系车主重新发。</p >
+    <div class="card">
+      < img src="images/card6.jpg" alt="加入群聊">
+      <div class="card-name">加入群聊</div>
     </div>
   </div>
 </div>
 
-<script>
-  function openBox(name){
-    document.querySelectorAll('[data-box]').forEach(function(el){
-      el.style.display = el.getAttribute('data-box') === name ? 'block' : 'none';
-    });
-    document.getElementById('mask').classList.add('show');
-  }
-  function closeBox(){
-    document.getElementById('mask').classList.remove('show');
-  }
-  function calcMail(){
-    var q = parseInt(document.getElementById('qty').value, 10) || 0;
-    if(q < 0) q = 0;
-    document.getElementById('total').textContent = q * 8;
-  }
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') closeBox();
-  });
-</script>
+<div class="footer-nav">
+  <div class="footer-item">首页</div>
+  <div class="footer-item">物流</div>
+  <div class="footer-item">补邮</div>
+  <div class="footer-item">联系车主</div>
+  <div class="footer-item">须知</div>
+</div>
 </body>
 </html>
